@@ -101,7 +101,14 @@
   .c-send:disabled{opacity:.45;cursor:not-allowed;animation:none}
   .c-msg{font-weight:800;color:#a63d7d;min-height:1.6em}
   .c-card{border:2px solid #ffd7ec;border-radius:18px;padding:16px 18px;background:#fffafd;margin-top:14px;animation:fadeUp .45s ease both}
-  .c-card.own-pending,.c-card.rejected,.c-card.deleted{opacity:.62;border-style:dashed;background:#fff}
+  .c-card.own-pending{opacity:.75;border:3px dashed #f2c14e;background:#fffdf4}
+  .c-card.own-ok{border:3px solid #43b581}
+  .c-card.rejected,.c-card.deleted{opacity:.75;border:3px solid #e05252;background:#fff8f8;transition:opacity .6s ease,transform .6s ease}
+  .c-card.admin{border:3px solid #ef6fb4;background:#fffafd}
+  .c-card.noanim{animation:none}
+  .c-card.vanish{opacity:0;transform:translateY(8px)}
+  .c-pending-edit{border-color:#f2c14e!important}
+  .c-status.ok{color:#1e7a52}.c-status.bad{color:#b03030}.c-status.wait{color:#9a6b00}
   .c-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:#8a6b7c;font-size:14px}
   .c-head b{color:#b04a8c;font-size:16px}
   .c-badge{background:#ffe0f0;color:#a63d7d;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800}
@@ -325,7 +332,7 @@ nav{max-width:100%}
       msg=document.getElementById("c-msg"),count=document.getElementById("c-count"),
       list=document.getElementById("c-list"),more=document.getElementById("c-more"),
       bottom=document.getElementById("c-own-bottom");
-  var token="",widgetId=null,lastBefore=0,paused=false;
+  var token="",widgetId=null,lastBefore=0,paused=false,editing=false,loadedLimit=10,dismissed={},loadedOnce=false;
   function refreshSend(){send.disabled=paused||!text.value.trim()||!token;}
   text.addEventListener("input",function(){
     count.textContent=text.value.length+" / 500";
@@ -344,7 +351,7 @@ nav{max-width:100%}
   function fmt(ts){try{return new Date(ts).toLocaleString("ar",{dateStyle:"medium",timeStyle:"short"})}catch(e){return ""}}
   function card(c,opts){
     opts=opts||{};
-    var d=el("article","c-card"+(opts.cls?" "+opts.cls:""));
+    var d=el("article","c-card"+(opts.cls?" "+opts.cls:"")+(c.name==="مسؤول"?" admin":"")+(loadedOnce?" noanim":""));
     var h=el("div","c-head");h.appendChild(el("b",null,c.name||name));
     h.appendChild(el("span",null,fmt(c.created_at)));
     if(c.edited)h.appendChild(el("span","c-badge","تم تعديله"));
@@ -355,7 +362,7 @@ nav{max-width:100%}
       var pe=el("div","c-pending-edit");pe.appendChild(el("p","c-body",c.pending_body));
       pe.appendChild(el("p","c-status","تعديلك قيد المراجعة."));d.appendChild(pe);
     }
-    if(opts.status)d.appendChild(el("p","c-status",opts.status));
+    if(opts.status)d.appendChild(el("p","c-status"+(opts.scls?" "+opts.scls:""),opts.status));
     if(c.own&&!opts.noEdit&&!c.pending_body){
       var b=el("button","c-edit-btn","تعديل تعليقي");b.type="button";
       b.addEventListener("click",function(){editForm(d,c,b);});
@@ -364,7 +371,7 @@ nav{max-width:100%}
     return d;
   }
   function editForm(d,c,btn){
-    btn.hidden=true;
+    editing=true;btn.hidden=true;
     var box=el("div"),ta=el("textarea","c-box");ta.maxLength=500;ta.value=c.body;
     var cnt=el("div","c-count",ta.value.length+" / 500");
     var ts=el("div","cf-turnstile"),etoken="",ew=null;
@@ -373,14 +380,14 @@ nav{max-width:100%}
     var em=el("p","c-msg");
     function ref(){ok.disabled=paused||!ta.value.trim()||ta.value.trim()===c.body||!etoken;}
     ta.addEventListener("input",function(){cnt.textContent=ta.value.length+" / 500";cnt.classList.toggle("near",ta.value.length>=450);ref();});
-    cancel.addEventListener("click",function(){box.remove();btn.hidden=false;});
+    cancel.addEventListener("click",function(){editing=false;box.remove();btn.hidden=false;});
     ok.addEventListener("click",function(){
       ok.disabled=true;
       fetch(API+"/api/comments/"+c.id+"/edit",{method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({body:ta.value.trim(),device:device,turnstile:etoken})})
+        body:JSON.stringify({body:ta.value.trim(),device:device,name:name,turnstile:etoken})})
       .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
       .then(function(x){
-        if(x.ok){msg.textContent="تعديلك قيد المراجعة.";load(true);}
+        if(x.ok){editing=false;msg.textContent="تعديلك قيد المراجعة.";load(true);}
         else{em.textContent=x.j.error||"تعذر الإرسال.";if(window.turnstile&&ew!==null)turnstile.reset(ew);etoken="";ref();}
       }).catch(function(){em.textContent="تعذر الاتصال بالخادم.";ref();});
     });
@@ -391,7 +398,7 @@ nav{max-width:100%}
       callback:function(t){etoken=t;ref();},"expired-callback":function(){etoken="";ref();}});
   }
   function load(reset){
-    var url=API+"/api/comments?device="+encodeURIComponent(device)+(reset?"":"&before="+lastBefore);
+    var url=API+"/api/comments?device="+encodeURIComponent(device)+(reset?"&limit="+loadedLimit:"&before="+lastBefore);
     fetch(url).then(function(r){return r.json()}).then(function(j){
       paused=!!j.paused;
       if(paused)msg.textContent="الإرسال موقوف مؤقتاً.";
@@ -406,34 +413,40 @@ nav{max-width:100%}
       }
       if(reset&&!items.length)list.appendChild(el("p","c-empty","لا تعليقات بعد."));
       items.forEach(function(c){
-        list.appendChild(card(c,c._pending?{cls:"own-pending",status:"تعليقك قيد المراجعة.",noEdit:true}
-          :(c.own?{status:"قُبل تعليقك."}:{})));
+        list.appendChild(card(c,c._pending?{cls:"own-pending",status:"تعليقك قيد المراجعة.",scls:"wait",noEdit:true}
+          :(c.own?{cls:"own-ok",status:"قُبل تعليقك.",scls:"ok"}:{})));
       });
       var approved=(j.comments||[]);
       if(approved.length)lastBefore=approved[approved.length-1].created_at;
-      more.hidden=!j.hasMore;
+      more.hidden=!j.hasMore;loadedOnce=true;
       if(reset){
-        var seenIds=[],seenEdits=[];
-        (j.mine||[]).filter(function(m){return m.status!=="pending"}).forEach(function(m){
+        var seenIds=[],seenEdits=[],vanish=[];
+        (j.mine||[]).filter(function(m){return m.status!=="pending"&&!dismissed["m"+m.id]}).forEach(function(m){
+          dismissed["m"+m.id]=1;
           var st=m.status==="rejected"?"رُفض تعليقك.":"حُذف تعليقك.";
-          bottom.appendChild(card(m,{cls:m.status,status:st,noEdit:true}));
-          if(m.status==="rejected")seenIds.push(m.id);
+          var cd=card(m,{cls:m.status,status:st,scls:"bad",noEdit:true});
+          bottom.appendChild(cd);vanish.push(cd);seenIds.push(m.id);
         });
-        (j.rejectedEdits||[]).forEach(function(m){
-          bottom.appendChild(card({name:name,body:m.body,created_at:m.created_at},
-            {cls:"rejected",status:"رُفض تعديلك.",noEdit:true}));
-          seenEdits.push(m.id);
+        (j.rejectedEdits||[]).filter(function(m){return !dismissed["e"+m.id]}).forEach(function(m){
+          dismissed["e"+m.id]=1;
+          var cd=card({name:name,body:m.body,created_at:m.created_at},
+            {cls:"rejected",status:"رُفض تعديلك.",scls:"bad",noEdit:true});
+          bottom.appendChild(cd);vanish.push(cd);seenEdits.push(m.id);
         });
-        if(seenIds.length||seenEdits.length){
-          fetch(API+"/api/seen",{method:"POST",headers:{"Content-Type":"application/json"},
-            body:JSON.stringify({device:device,ids:seenIds,editIds:seenEdits})}).catch(function(){});
+        if(vanish.length){
+          setTimeout(function(){
+            vanish.forEach(function(cd){cd.classList.add("vanish");});
+            setTimeout(function(){vanish.forEach(function(cd){cd.remove();});},650);
+            fetch(API+"/api/seen",{method:"POST",headers:{"Content-Type":"application/json"},
+              body:JSON.stringify({device:device,ids:seenIds,editIds:seenEdits})}).catch(function(){});
+          },5000);
         }
       }
     }).catch(function(){
       if(reset){list.textContent="";list.appendChild(el("p","c-empty","تعذر تحميل التعليقات."));}
     });
   }
-  more.addEventListener("click",function(){more.hidden=true;load(false);});
+  more.addEventListener("click",function(){more.hidden=true;loadedLimit=Math.min(50,loadedLimit+10);load(false);});
   send.addEventListener("click",function(){
     send.disabled=true;msg.textContent="";
     fetch(API+"/api/comments",{method:"POST",headers:{"Content-Type":"application/json"},
@@ -448,6 +461,7 @@ nav{max-width:100%}
     }).catch(function(){msg.textContent="تعذر الاتصال بالخادم.";refreshSend();});
   });
   load(true);
+  setInterval(function(){if(!document.hidden&&!editing)load(true);},30000);
 })();
 </script>
 
