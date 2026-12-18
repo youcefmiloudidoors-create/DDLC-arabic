@@ -194,7 +194,7 @@ nav{max-width:100%}
     <p><b>الإصدار:</b> 1.1.1 &nbsp;·&nbsp; <b>الحجم:</b> 89.2 ميغابايت</p>
     <!-- رابط التحميل: استبدل قيمة href في السطر التالي فقط برابطك الدائم -->
     <a class="btn download" id="apk-download" href="https://github.com/youcefmiloudidoors-create/DDLC-arabic/releases/download/1.1.1/DDLC_arabic_1.1.1.apk">تحميل DDLC_arabic_1.1.1.apk</a>
-    <div class="stats"><span class="pill" id="download-count">⬇️ عدد التحميلات: <span id="download-count-num">…</span></span><span class="pill">💬 <a href="#comments">تعليقات</a></span></div>
+    <div class="stats"><span class="pill" id="download-count">⬇️ عدد التحميلات: <span id="download-count-num">…</span></span><span class="pill" id="visitor-count">👁️ عدد الزوار: <span id="visitor-count-num">…</span></span><span class="pill">💬 <a href="#comments">تعليقات</a></span></div>
   </section>
 
   <section id="characters">
@@ -312,6 +312,15 @@ nav{max-width:100%}
   var device=ls("ddlc_c_device");
   if(!device){device=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random());setLs("ddlc_c_device",device);}
   document.getElementById("c-name").textContent=name;
+  (function(){
+    var vnum=document.getElementById("visitor-count-num");
+    function vshow(v){if(vnum)vnum.textContent=Number(v).toLocaleString("ar-EG");setLs("ddlc-visitor-count",String(v));}
+    function vfail(){var c=ls("ddlc-visitor-count");if(vnum)vnum.textContent=c?Number(c).toLocaleString("ar-EG"):"—";}
+    fetch(API+"/api/visit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({device:device})})
+      .then(function(r){return r.ok?r.json():Promise.reject(r.status)})
+      .then(function(j){if(typeof j.visitors==="number")vshow(j.visitors);else vfail();})
+      .catch(vfail);
+  })();
   var text=document.getElementById("c-text"),send=document.getElementById("c-send"),
       msg=document.getElementById("c-msg"),count=document.getElementById("c-count"),
       list=document.getElementById("c-list"),more=document.getElementById("c-more"),
