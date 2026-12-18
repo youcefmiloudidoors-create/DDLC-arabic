@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>دوكي دوكي نادي الأدب! — النسخة العربية</title>
 <meta name="description" content="صفحة عربية من المعجبين للعبة Doki Doki Literature Club! مع روابط المصادر الرسمية.">
 <style>
@@ -12,21 +12,21 @@
     background-size:190px 190px;background-position:0 0,95px 95px;}
   a{color:#b04a8c}
   .topbar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:3px solid #ffb7d9}
-  .topbar-in{max-width:1120px;margin:auto;padding:12px 20px;display:flex;gap:18px;align-items:center;justify-content:space-between}
+  .topbar-in{max-width:1440px;width:100%;margin:auto;padding:12px clamp(14px,3vw,36px);display:flex;gap:18px;align-items:center;justify-content:space-between}
   .brand{font-weight:800;color:#b04a8c;font-size:20px;text-decoration:none}
   nav{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
   nav a{text-decoration:none;font-weight:700}
-  .wrap{max-width:1120px;margin:auto;padding:28px 20px 60px}
+  .wrap{max-width:1440px;width:100%;margin:auto;padding:28px clamp(12px,3vw,36px) 60px}
   .hero{background:rgba(255,255,255,.9);border:3px solid #ffc7e2;border-radius:28px;padding:34px;box-shadow:0 18px 45px rgba(176,74,140,.16);overflow:hidden}
   .kicker{display:inline-block;background:#ffe0f0;color:#a63d7d;border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px}
   h1{font-size:clamp(38px,7vw,76px);line-height:1.15;margin:16px 0 6px;color:#cf4f9d}
   .en{direction:ltr;text-align:right;font-weight:700;color:#8a6b7c;letter-spacing:.02em}
-  .lead{font-size:21px;line-height:2;max-width:820px}
+  .lead{font-size:21px;line-height:2;max-width:none}
   .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
   .btn{display:inline-block;padding:13px 22px;border-radius:999px;background:#ef6fb4;color:white;text-decoration:none;font-weight:800;box-shadow:0 8px 20px rgba(239,111,180,.35)}
   .btn.secondary{background:white;color:#b04a8c;border:2px solid #ffb7d9;box-shadow:none}
   .banner{width:100%;border-radius:20px;margin-top:28px;border:2px solid #ffd0e7;background:#fff}
-  section{margin-top:34px;background:rgba(255,255,255,.92);border:2px solid #ffd0e7;border-radius:24px;padding:30px}
+  section{margin-top:34px;background:rgba(255,255,255,.92);border:2px solid #ffd0e7;border-radius:24px;padding:clamp(18px,3vw,34px)}
   h2{color:#b04a8c;font-size:34px;margin:0 0 18px}
   p,li{font-size:18px;line-height:1.95}
   .chars{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -41,9 +41,9 @@
   .source b{color:#b04a8c;display:block;font-size:19px;margin-bottom:6px}
   .source span{font-size:15px;line-height:1.8}
   .warning{border-color:#f2a7c9;background:#fff0f7;text-align:center;font-weight:800;color:#8f2f67}
-  footer{max-width:1120px;margin:auto;padding:0 20px 50px;color:#77576a;line-height:1.9}
+  footer{max-width:1440px;width:100%;margin:auto;padding:0 clamp(12px,3vw,36px) 50px;color:#77576a;line-height:1.9}
   .credit{background:rgba(255,255,255,.92);border:2px dashed #ffb7d9;border-radius:20px;padding:22px}
-  @media(max-width:820px){.chars{grid-template-columns:repeat(2,1fr)}.shots,.sources{grid-template-columns:1fr}.hero,section{padding:22px}.topbar-in{align-items:flex-start;flex-direction:column}}
+  @media(max-width:820px){.chars{grid-template-columns:repeat(2,1fr)}.shots,.sources{grid-template-columns:1fr}.hero,section{padding:18px 14px}.wrap{padding-inline:10px}.topbar-in{align-items:flex-start;flex-direction:column}}
 
   /* ===== أنيميشن الموقع ===== */
   html{scroll-behavior:smooth}
@@ -90,6 +90,69 @@
     *,*::before,*::after{animation:none!important;transition:none!important}
     .js section,.js footer .credit{opacity:1;transform:none}
   }
+
+  /* ===== التعليقات ===== */
+  .c-name{display:inline-block;background:#eee;color:#888;border-radius:999px;padding:6px 16px;font-weight:800;user-select:none}
+  .c-box{width:100%;min-height:110px;border:2px solid #ffb7d9;border-radius:16px;padding:14px;font:inherit;font-size:17px;resize:vertical;background:#fffafd;color:#4a3440}
+  .c-box:focus{outline:3px solid #ffd0e7;border-color:#ef6fb4}
+  .c-count{color:#8a6b7c;font-size:14px;text-align:left}
+  .c-count.near{color:#c0392b;font-weight:800}
+  .c-send{border:0;cursor:pointer;font:inherit}
+  .c-send:disabled{opacity:.45;cursor:not-allowed;animation:none}
+  .c-msg{font-weight:800;color:#a63d7d;min-height:1.6em}
+  .c-card{border:2px solid #ffd7ec;border-radius:18px;padding:16px 18px;background:#fffafd;margin-top:14px;animation:fadeUp .45s ease both}
+  .c-card.own-pending,.c-card.rejected,.c-card.deleted{opacity:.62;border-style:dashed;background:#fff}
+  .c-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:#8a6b7c;font-size:14px}
+  .c-head b{color:#b04a8c;font-size:16px}
+  .c-badge{background:#ffe0f0;color:#a63d7d;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800}
+  .c-body{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0}
+  .c-status{color:#a63d7d;font-weight:800;margin:8px 0 0;font-size:15px}
+  .c-pending-edit{opacity:.65;border:2px dashed #ffb7d9;border-radius:14px;padding:10px 14px;margin-top:10px}
+  .c-reply{border-right:4px solid #ef6fb4;background:#fff0f7;border-radius:12px;padding:10px 14px;margin-top:12px}
+  .c-reply b{color:#b04a8c}
+  .c-edit-btn{margin-top:10px;background:white;color:#b04a8c;border:2px solid #ffb7d9;border-radius:999px;padding:7px 16px;font:inherit;font-weight:800;cursor:pointer}
+  .c-more{display:block;margin:18px auto 0;background:white;color:#b04a8c;border:2px solid #ffb7d9;border-radius:999px;padding:10px 26px;font:inherit;font-weight:800;cursor:pointer}
+  .c-more[hidden]{display:none!important}
+  .c-empty{color:#8a6b7c;text-align:center}
+  .cf-turnstile{margin:12px 0;min-height:65px}
+</style>
+<style>
+/* إصلاح عرض الهاتف: منع أي تجاوز أفقي يضغط المحتوى في RTL */
+html,body{width:100%;max-width:100%;overflow-x:hidden;overflow-x:clip}
+body{position:relative}
+.topbar-in,.wrap,footer{width:min(1440px,100%);max-width:100%}
+.hero,section,.card,.source{min-width:0;max-width:100%}
+img,video{max-width:100%}
+.banner,.shots img{height:auto}
+.chars{grid-template-columns:repeat(4,minmax(0,1fr))}
+.shots,.sources{grid-template-columns:repeat(3,minmax(0,1fr))}
+p,li,.body,.btn,a,.pill,.tag{overflow-wrap:anywhere}
+.btn{max-width:100%;text-align:center}
+nav{max-width:100%}
+@media(max-width:820px){
+  .chars{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .shots,.sources{grid-template-columns:minmax(0,1fr)}
+  .card{padding:12px 8px}.card img{height:180px}
+  h1{font-size:40px}h2{font-size:28px}.lead{font-size:18px}
+  .wrap{padding-inline:10px}.hero,section{padding:18px 14px}
+  .topbar-in{padding-inline:12px}
+}
+</style>
+<style>
+/* شريط علوي مناسب للهاتف: سطر واحد للروابط قابل للتمرير، ويختفي عند النزول ويظهر عند الصعود */
+.topbar{transition:transform .28s ease}
+@media(max-width:820px){
+ .topbar-in{gap:2px;padding:8px 12px 6px}
+ .brand{font-size:17px;line-height:1.5}
+ nav{flex-wrap:nowrap;overflow-x:auto;gap:16px;font-size:14px;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:3px;-webkit-mask-image:linear-gradient(to left,#000 90%,transparent);mask-image:linear-gradient(to left,#000 90%,transparent)}
+ nav::-webkit-scrollbar{display:none}
+ nav a{white-space:nowrap;flex:none}
+ .topbar.nav-hide{transform:translateY(-105%)}
+ section,.hero{scroll-margin-top:84px}
+}
+</style>
+<style>
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.pill{background:#fff;border:1px solid #f3a8c6;border-radius:999px;padding:6px 16px;font-weight:800;color:#8f2f67}
 </style>
 </head>
 <body>
@@ -98,7 +161,7 @@
     <a class="brand" href="#top">دوكي دوكي نادي الأدب!</a>
     <nav>
       <a href="#club">النادي</a><a href="#download-ar">تحميل النسخة العربية</a><a href="#characters">العضوات</a><a href="#fanpack">حزمة المعجبين</a>
-      <a href="#team">الفريق</a><a href="#sources">المصادر الرسمية</a>
+      <a href="#team">الفريق</a><a href="#sources">المصادر الرسمية</a><a href="#comments">التعليقات</a>
     </nav>
   </div>
 </header>
@@ -128,10 +191,10 @@
 
   <section id="download-ar">
     <h2>تحميل النسخة العربية</h2>
-    <p>الترجمة العربية والتحويل إلى APK.</p>
     <p><b>الإصدار:</b> 1.1.1 &nbsp;·&nbsp; <b>الحجم:</b> 89.2 ميغابايت</p>
     <!-- رابط التحميل: استبدل قيمة href في السطر التالي فقط برابطك الدائم -->
     <a class="btn download" id="apk-download" href="https://github.com/youcefmiloudidoors-create/DDLC-arabic/releases/download/1.1.1/DDLC_arabic_1.1.1.apk">تحميل DDLC_arabic_1.1.1.apk</a>
+    <div class="stats"><span class="pill" id="download-count">⬇️ عدد التحميلات: <span id="download-count-num">…</span></span><span class="pill">💬 <a href="#comments">تعليقات</a></span></div>
   </section>
 
   <section id="characters">
@@ -183,6 +246,22 @@
     </div>
   </section>
 
+
+  <section id="comments">
+    <h2>التعليقات</h2>
+    <p>اترك تعليقك، وسيظهر بعد المراجعة. الروابط ممنوعة.</p>
+    <p><span class="c-name" id="c-name" aria-readonly="true"></span></p>
+    <label for="c-text" style="font-weight:800;color:#b04a8c">اكتب تعليقك</label>
+    <textarea class="c-box" id="c-text" maxlength="500" placeholder="اكتب تعليقك"></textarea>
+    <div class="c-count" id="c-count">0 / 500</div>
+    <div class="cf-turnstile" id="c-turnstile"></div>
+    <button class="btn c-send" id="c-send" disabled>إرسال للمراجعة</button>
+    <p class="c-msg" id="c-msg" role="status"></p>
+    <div id="c-list"></div>
+    <button class="c-more" id="c-more" hidden>عرض المزيد</button>
+    <div id="c-own-bottom"></div>
+  </section>
+
 </main>
 
 <footer>
@@ -194,12 +273,19 @@
 </footer>
 
 <script>
-  document.body.classList.add('js');
-  // ظهور الأقسام عند التمرير
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), {threshold: .12});
-  document.querySelectorAll('section, footer .credit').forEach(el => io.observe(el));
+  // ظهور الأقسام عند التمرير، مع بديل آمن إن غاب IntersectionObserver في عارض الهاتف
+  const revealEls = document.querySelectorAll('section, footer .credit');
+  if ('IntersectionObserver' in window) {
+    document.body.classList.add('js');
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), {threshold: .12});
+    revealEls.forEach(el => io.observe(el));
+    // شبكة أمان: لا يبقى أي قسم مخفياً مهما حدث
+    setTimeout(() => revealEls.forEach(el => el.classList.add('in')), 2500);
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
   // قلوب وردية صاعدة في الواجهة
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const hero = document.querySelector('.hero');
@@ -213,6 +299,189 @@
       hero.appendChild(h);
     }
   }
+</script>
+
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<script>
+(function(){
+  var API="https://ddlc-comments.youcefmiloudidoors.workers.dev", SITEKEY="0x4AAAAAAG1rKzrOVYqxEfq7";
+  function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function setLs(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  var name=ls("ddlc_c_name");
+  if(!/^زائر-\d{4}$/.test(name||"")){name="زائر-"+String(1000+Math.floor(Math.random()*9000));setLs("ddlc_c_name",name);}
+  var device=ls("ddlc_c_device");
+  if(!device){device=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random());setLs("ddlc_c_device",device);}
+  document.getElementById("c-name").textContent=name;
+  var text=document.getElementById("c-text"),send=document.getElementById("c-send"),
+      msg=document.getElementById("c-msg"),count=document.getElementById("c-count"),
+      list=document.getElementById("c-list"),more=document.getElementById("c-more"),
+      bottom=document.getElementById("c-own-bottom");
+  var token="",widgetId=null,lastBefore=0,paused=false;
+  function refreshSend(){send.disabled=paused||!text.value.trim()||!token;}
+  text.addEventListener("input",function(){
+    count.textContent=text.value.length+" / 500";
+    count.classList.toggle("near",text.value.length>=450);refreshSend();
+  });
+  window.__cTurnstile=function(){
+    if(!window.turnstile||widgetId!==null)return;
+    widgetId=turnstile.render("#c-turnstile",{sitekey:SITEKEY,
+      callback:function(t){token=t;refreshSend();},
+      "expired-callback":function(){token="";refreshSend();},
+      "error-callback":function(){token="";refreshSend();}});
+  };
+  var iv=setInterval(function(){if(window.turnstile){clearInterval(iv);window.__cTurnstile();}},300);
+  setTimeout(function(){clearInterval(iv);},15000);
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+  function fmt(ts){try{return new Date(ts).toLocaleString("ar",{dateStyle:"medium",timeStyle:"short"})}catch(e){return ""}}
+  function card(c,opts){
+    opts=opts||{};
+    var d=el("article","c-card"+(opts.cls?" "+opts.cls:""));
+    var h=el("div","c-head");h.appendChild(el("b",null,c.name||name));
+    h.appendChild(el("span",null,fmt(c.created_at)));
+    if(c.edited)h.appendChild(el("span","c-badge","تم تعديله"));
+    d.appendChild(h);
+    d.appendChild(el("p","c-body",c.body));
+    if(c.admin_reply){var r=el("div","c-reply");r.appendChild(el("b",null,"مسؤول"));r.appendChild(el("p","c-body",c.admin_reply));d.appendChild(r);}
+    if(c.pending_body){
+      var pe=el("div","c-pending-edit");pe.appendChild(el("p","c-body",c.pending_body));
+      pe.appendChild(el("p","c-status","تعديلك قيد المراجعة."));d.appendChild(pe);
+    }
+    if(opts.status)d.appendChild(el("p","c-status",opts.status));
+    if(c.own&&!opts.noEdit&&!c.pending_body){
+      var b=el("button","c-edit-btn","تعديل تعليقي");b.type="button";
+      b.addEventListener("click",function(){editForm(d,c,b);});
+      d.appendChild(b);
+    }
+    return d;
+  }
+  function editForm(d,c,btn){
+    btn.hidden=true;
+    var box=el("div"),ta=el("textarea","c-box");ta.maxLength=500;ta.value=c.body;
+    var cnt=el("div","c-count",ta.value.length+" / 500");
+    var ts=el("div","cf-turnstile"),etoken="",ew=null;
+    var ok=el("button","btn c-send","إرسال التعديل للمراجعة");ok.type="button";ok.disabled=true;
+    var cancel=el("button","c-edit-btn","إلغاء");cancel.type="button";
+    var em=el("p","c-msg");
+    function ref(){ok.disabled=paused||!ta.value.trim()||ta.value.trim()===c.body||!etoken;}
+    ta.addEventListener("input",function(){cnt.textContent=ta.value.length+" / 500";cnt.classList.toggle("near",ta.value.length>=450);ref();});
+    cancel.addEventListener("click",function(){box.remove();btn.hidden=false;});
+    ok.addEventListener("click",function(){
+      ok.disabled=true;
+      fetch(API+"/api/comments/"+c.id+"/edit",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({body:ta.value.trim(),device:device,turnstile:etoken})})
+      .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+      .then(function(x){
+        if(x.ok){msg.textContent="تعديلك قيد المراجعة.";load(true);}
+        else{em.textContent=x.j.error||"تعذر الإرسال.";if(window.turnstile&&ew!==null)turnstile.reset(ew);etoken="";ref();}
+      }).catch(function(){em.textContent="تعذر الاتصال بالخادم.";ref();});
+    });
+    box.appendChild(ta);box.appendChild(cnt);box.appendChild(ts);box.appendChild(ok);
+    box.appendChild(document.createTextNode(" "));box.appendChild(cancel);box.appendChild(em);
+    d.appendChild(box);
+    if(window.turnstile)ew=turnstile.render(ts,{sitekey:SITEKEY,
+      callback:function(t){etoken=t;ref();},"expired-callback":function(){etoken="";ref();}});
+  }
+  function load(reset){
+    var url=API+"/api/comments?device="+encodeURIComponent(device)+(reset?"":"&before="+lastBefore);
+    fetch(url).then(function(r){return r.json()}).then(function(j){
+      paused=!!j.paused;
+      if(paused)msg.textContent="الإرسال موقوف مؤقتاً.";
+      refreshSend();
+      if(reset){list.textContent="";bottom.textContent="";}
+      var items=(j.comments||[]).slice();
+      if(reset){
+        (j.mine||[]).filter(function(m){return m.status==="pending"}).forEach(function(m){
+          items.push({id:m.id,name:m.name,body:m.body,created_at:m.created_at,own:true,_pending:true});
+        });
+        items.sort(function(a,b){return b.created_at-a.created_at});
+      }
+      if(reset&&!items.length)list.appendChild(el("p","c-empty","لا تعليقات بعد."));
+      items.forEach(function(c){
+        list.appendChild(card(c,c._pending?{cls:"own-pending",status:"تعليقك قيد المراجعة.",noEdit:true}
+          :(c.own?{status:"قُبل تعليقك."}:{})));
+      });
+      var approved=(j.comments||[]);
+      if(approved.length)lastBefore=approved[approved.length-1].created_at;
+      more.hidden=!j.hasMore;
+      if(reset){
+        var seenIds=[],seenEdits=[];
+        (j.mine||[]).filter(function(m){return m.status!=="pending"}).forEach(function(m){
+          var st=m.status==="rejected"?"رُفض تعليقك.":"حُذف تعليقك.";
+          bottom.appendChild(card(m,{cls:m.status,status:st,noEdit:true}));
+          if(m.status==="rejected")seenIds.push(m.id);
+        });
+        (j.rejectedEdits||[]).forEach(function(m){
+          bottom.appendChild(card({name:name,body:m.body,created_at:m.created_at},
+            {cls:"rejected",status:"رُفض تعديلك.",noEdit:true}));
+          seenEdits.push(m.id);
+        });
+        if(seenIds.length||seenEdits.length){
+          fetch(API+"/api/seen",{method:"POST",headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({device:device,ids:seenIds,editIds:seenEdits})}).catch(function(){});
+        }
+      }
+    }).catch(function(){
+      if(reset){list.textContent="";list.appendChild(el("p","c-empty","تعذر تحميل التعليقات."));}
+    });
+  }
+  more.addEventListener("click",function(){more.hidden=true;load(false);});
+  send.addEventListener("click",function(){
+    send.disabled=true;msg.textContent="";
+    fetch(API+"/api/comments",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({name:name,body:text.value.trim(),device:device,turnstile:token})})
+    .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+    .then(function(x){
+      if(window.turnstile&&widgetId!==null)turnstile.reset(widgetId);
+      token="";
+      if(x.ok){text.value="";count.textContent="0 / 500";msg.textContent="تعليقك قيد المراجعة.";load(true);}
+      else msg.textContent=x.j.error||"تعذر الإرسال.";
+      refreshSend();
+    }).catch(function(){msg.textContent="تعذر الاتصال بالخادم.";refreshSend();});
+  });
+  load(true);
+})();
+</script>
+
+<script>
+  // عدد التحميلات الحقيقي من GitHub Releases (يُصفَّر عند استبدال ملف APK)
+  // الشارة تبقى ظاهرة دائماً: … أثناء الجلب، والرقم عند النجاح، و— عند تعذر الجلب (كعارض ملفات الهاتف الذي يحجب الشبكة)
+  (function(){
+    var num=document.getElementById('download-count-num');
+    function show(v){if(num)num.textContent=Number(v).toLocaleString('ar-EG');try{localStorage.setItem('ddlc-download-count',String(v))}catch(e){}}
+    function fail(){var c=null;try{c=localStorage.getItem('ddlc-download-count')}catch(e){}if(num)num.textContent=c?Number(c).toLocaleString('ar-EG'):'—';}
+    function handle(d){var a=((d&&d.assets)||[]).find(function(x){return x.name==='DDLC_arabic_1.1.1.apk'});if(a&&typeof a.download_count==='number')show(a.download_count);else fail();}
+    function jsonp(){
+      var cb='ddlcDlCb'+Date.now();var done=false;
+      window[cb]=function(r){done=true;handle(r&&r.data);cleanup();};
+      var sc=document.createElement('script');
+      sc.src='https://api.github.com/repos/youcefmiloudidoors-create/DDLC-arabic/releases/tags/1.1.1?callback='+cb;
+      sc.onerror=function(){if(!done)fail();cleanup();};
+      function cleanup(){try{delete window[cb]}catch(e){window[cb]=undefined}if(sc.parentNode)sc.parentNode.removeChild(sc);}
+      document.body.appendChild(sc);
+      setTimeout(function(){if(!done){fail();cleanup();}},8000);
+    }
+    if(window.fetch){
+      var ctrl=('AbortController' in window)?new AbortController():null;
+      var timer=ctrl?setTimeout(function(){ctrl.abort()},6000):null;
+      fetch('https://api.github.com/repos/youcefmiloudidoors-create/DDLC-arabic/releases/tags/1.1.1',ctrl?{signal:ctrl.signal}:undefined)
+        .then(function(r){if(timer)clearTimeout(timer);return r.ok?r.json():Promise.reject(r.status)})
+        .then(handle).catch(jsonp);
+    }else jsonp();
+  })();
+</script>
+<script>
+(function(){
+ var h=document.querySelector(".topbar");if(!h)return;
+ var last=window.pageYOffset,mq=matchMedia("(max-width:820px)");
+ window.addEventListener("scroll",function(){
+  var y=window.pageYOffset;
+  if(!mq.matches){h.classList.remove("nav-hide");last=y;return}
+  if(Date.now()<(window.__navLockUntil||0)){last=y;return}
+  if(y<80){h.classList.remove("nav-hide");last=y;return}
+  if(y-last>8){h.classList.add("nav-hide");last=y}
+  else if(last-y>8){h.classList.remove("nav-hide");last=y}
+ },{passive:true});
+})();
 </script>
 </body>
 </html>
