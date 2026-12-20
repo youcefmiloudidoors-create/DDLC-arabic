@@ -181,11 +181,15 @@ function load(){
   }).catch(function(){$("login-msg").textContent="تعذر الاتصال بالخادم."});
 }
 function downloads(){
-  fetch("https://api.github.com/repos/youcefmiloudidoors-create/DDLC-arabic/releases/tags/1.1.1")
+  fetch("https://api.github.com/repos/youcefmiloudidoors-create/DDLC-arabic/releases/tags/1.1.1-v2")
     .then(function(r){return r.ok?r.json():Promise.reject(r.status)})
     .then(function(d){
-      var a=((d&&d.assets)||[]).find(function(x){return x.name==="DDLC_arabic_1.1.1.apk"});
-      $("downloadN").textContent=(a&&typeof a.download_count==="number")?a.download_count.toLocaleString("ar-EG"):"—";
+      var names=["DDLC_arabic_1.1.1_v2.apk","DDLC_arabic_lite_1.1.1_v2.apk","DDLC_arabic_32bit_1.1.1_v2.apk"];
+      var total=0,found=false;
+      ((d&&d.assets)||[]).forEach(function(x){
+        if(names.indexOf(x.name)>=0&&typeof x.download_count==="number"){total+=x.download_count;found=true;}
+      });
+      $("downloadN").textContent=found?total.toLocaleString("ar-EG"):"—";
     }).catch(function(){$("downloadN").textContent="—"});
 }
 function renderQueue(){
