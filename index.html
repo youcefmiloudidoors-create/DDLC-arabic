@@ -179,6 +179,14 @@ nav{max-width:100%}
 .back-to-top:focus-visible{outline:3px solid #b04a8c;outline-offset:3px}
 @media(max-width:820px){.back-to-top{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:54px;height:54px}}
 </style>
+<style>
+/* بطاقة النسخة السابقة المؤرشفة */
+.archived-card{margin-top:14px;border:2px dashed #c9c9cf;border-radius:20px;padding:18px 20px;background:#f4f4f6;color:#666;filter:grayscale(1)}
+.archived-card h3{color:#777;font-size:21px;margin:0 0 8px}
+.archived-card p{font-size:15px;margin:0;color:#777}
+.archived-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.archived-pill{background:#e9e9ed;border:1px solid #cfcfd6;border-radius:999px;padding:6px 14px;font-weight:800;color:#666}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -234,6 +242,14 @@ nav{max-width:100%}
         <a class="btn download" href="https://github.com/youcefmiloudidoors-create/DDLC-arabic/releases/download/1.1.1-v2/DDLC_arabic_32bit_1.1.1_v2.apk">تحميل نسخة 32 بت</a>
       </article>
     </div>
+    <article class="archived-card" aria-label="النسخة السابقة المؤرشفة">
+      <h3>النسخة السابقة — مؤرشفة</h3>
+      <p>الإصدار الأول 1.1.1 — 89.2 ميغابايت. هذه النسخة غير متاحة للتحميل من الموقع.</p>
+      <div class="archived-meta">
+        <span class="archived-pill">⬇️ عدد تحميلاتها: <span id="archived-download-count">٩٦</span></span>
+        <span class="archived-pill">غير متاحة للتحميل</span>
+      </div>
+    </article>
     <div class="stats"><span class="pill" id="download-count">⬇️ عدد التحميلات: <span id="download-count-num">…</span></span><span class="pill" id="visitor-count">👁️ عدد الزوار: <span id="visitor-count-num">…</span></span><span class="pill">💬 <a href="#comments">تعليقات</a></span></div>
   </section>
 
@@ -562,6 +578,18 @@ nav{max-width:100%}
     window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
   });
   update();
+})();
+</script>
+<script>
+(function(){
+  var el=document.getElementById('archived-download-count');
+  if(!el||!window.fetch)return;
+  fetch('https://api.github.com/repos/youcefmiloudidoors-create/DDLC-arabic/releases/tags/1.1.1')
+    .then(function(r){return r.ok?r.json():null;})
+    .then(function(d){
+      var asset=((d&&d.assets)||[]).filter(function(x){return x.name==='DDLC_arabic_1.1.1.apk';})[0];
+      if(asset&&typeof asset.download_count==='number')el.textContent=Number(asset.download_count).toLocaleString('ar-EG');
+    }).catch(function(){});
 })();
 </script>
 </body>
