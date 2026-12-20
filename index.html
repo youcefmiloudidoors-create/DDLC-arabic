@@ -161,6 +161,24 @@ nav{max-width:100%}
 <style>
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.pill{background:#fff;border:1px solid #f3a8c6;border-radius:999px;padding:6px 16px;font-weight:800;color:#8f2f67}
 </style>
+<style>
+.download-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.download-card{border:2px solid #ffd7ec;border-radius:20px;padding:20px;background:#fffafd}
+.download-card h3{color:#b04a8c;font-size:23px;margin:0 0 8px}
+.download-card p{font-size:16px}
+.download-card .btn{display:block;margin-top:14px}
+@media(max-width:820px){.download-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+/* زر الرجوع إلى أعلى: يظهر بعد النزول ويختفي قرب بداية الصفحة */
+.back-to-top{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;width:56px;height:56px;border:3px solid #fff;border-radius:50%;background:#ef6fb4;color:#fff;box-shadow:0 10px 26px rgba(176,74,140,.38);cursor:pointer;display:grid;place-items:center;padding:0;opacity:0;visibility:hidden;transform:translateY(16px) scale(.92);pointer-events:none;transition:opacity .25s ease,transform .25s ease,visibility .25s ease,background .2s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.back-to-top svg{width:28px;height:28px;display:block}
+.back-to-top.show{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.back-to-top:hover{background:#e0529f;transform:translateY(-2px)}
+.back-to-top:active{transform:scale(.94)}
+.back-to-top:focus-visible{outline:3px solid #b04a8c;outline-offset:3px}
+@media(max-width:820px){.back-to-top{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:54px;height:54px}}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -198,9 +216,24 @@ nav{max-width:100%}
 
   <section id="download-ar">
     <h2>تحميل النسخة العربية</h2>
-    <p><b>الإصدار:</b> 1.1.1 &nbsp;·&nbsp; <b>الحجم:</b> 89.2 ميغابايت</p>
-    <!-- رابط التحميل: استبدل قيمة href في السطر التالي فقط برابطك الدائم -->
-    <a class="btn download" id="apk-download" href="https://github.com/youcefmiloudidoors-create/DDLC-arabic/releases/download/1.1.1/DDLC_arabic_1.1.1.apk">تحميل DDLC_arabic_1.1.1.apk</a>
+    <p><b>الإصدار:</b> 1.1.1 v2 — اختر النسخة المناسبة لهاتفك:</p>
+    <div class="download-grid">
+      <article class="download-card">
+        <h3>النسخة الرئيسية — 89.3 ميغابايت</h3>
+        <p>للهواتف الحديثة والقوية. أندرويد 5.0 فأحدث ومعالج 64 بت. تعمل على 4 غيغابايت رام مع احتمال تقطيع، وتكون أريح على 6 غيغابايت فأكثر.</p>
+        <a class="btn download" href="https://github.com/youcefmiloudidoors-create/DDLC-arabic/releases/download/1.1.1-v2/DDLC_arabic_1.1.1_v2.apk">تحميل النسخة الرئيسية</a>
+      </article>
+      <article class="download-card">
+        <h3>المخففة للأجهزة الاقتصادية — 82.1 ميغابايت</h3>
+        <p>لهواتف 64 بت الضعيفة أو الاقتصادية، بذاكرة وصور أخف. أندرويد 5.0 فأحدث ومعالج 64 بت.</p>
+        <a class="btn download" href="https://github.com/youcefmiloudidoors-create/DDLC-arabic/releases/download/1.1.1-v2/DDLC_arabic_lite_1.1.1_v2.apk">تحميل المخففة</a>
+      </article>
+      <article class="download-card">
+        <h3>نسخة 32 بت — 79.4 ميغابايت</h3>
+        <p>للهواتف القديمة ذات معالج 32 بت. أندرويد 5.0 فأحدث. لا تعمل على الهواتف الحديثة التي لا تقبل تطبيقات 32 بت.</p>
+        <a class="btn download" href="https://github.com/youcefmiloudidoors-create/DDLC-arabic/releases/download/1.1.1-v2/DDLC_arabic_32bit_1.1.1_v2.apk">تحميل نسخة 32 بت</a>
+      </article>
+    </div>
     <div class="stats"><span class="pill" id="download-count">⬇️ عدد التحميلات: <span id="download-count-num">…</span></span><span class="pill" id="visitor-count">👁️ عدد الزوار: <span id="visitor-count-num">…</span></span><span class="pill">💬 <a href="#comments">تعليقات</a></span></div>
   </section>
 
@@ -472,12 +505,12 @@ nav{max-width:100%}
     var num=document.getElementById('download-count-num');
     function show(v){if(num)num.textContent=Number(v).toLocaleString('ar-EG');try{localStorage.setItem('ddlc-download-count',String(v))}catch(e){}}
     function fail(){var c=null;try{c=localStorage.getItem('ddlc-download-count')}catch(e){}if(num)num.textContent=c?Number(c).toLocaleString('ar-EG'):'—';}
-    function handle(d){var a=((d&&d.assets)||[]).find(function(x){return x.name==='DDLC_arabic_1.1.1.apk'});if(a&&typeof a.download_count==='number')show(a.download_count);else fail();}
+    function handle(d){var names=['DDLC_arabic_1.1.1_v2.apk','DDLC_arabic_lite_1.1.1_v2.apk','DDLC_arabic_32bit_1.1.1_v2.apk'];var total=0,found=false;((d&&d.assets)||[]).forEach(function(x){if(names.indexOf(x.name)>=0&&typeof x.download_count==='number'){total+=x.download_count;found=true;}});if(found)show(total);else fail();}
     function jsonp(){
       var cb='ddlcDlCb'+Date.now();var done=false;
       window[cb]=function(r){done=true;handle(r&&r.data);cleanup();};
       var sc=document.createElement('script');
-      sc.src='https://api.github.com/repos/youcefmiloudidoors-create/DDLC-arabic/releases/tags/1.1.1?callback='+cb;
+      sc.src='https://api.github.com/repos/youcefmiloudidoors-create/DDLC-arabic/releases/tags/1.1.1-v2?callback='+cb;
       sc.onerror=function(){if(!done)fail();cleanup();};
       function cleanup(){try{delete window[cb]}catch(e){window[cb]=undefined}if(sc.parentNode)sc.parentNode.removeChild(sc);}
       document.body.appendChild(sc);
@@ -486,7 +519,7 @@ nav{max-width:100%}
     if(window.fetch){
       var ctrl=('AbortController' in window)?new AbortController():null;
       var timer=ctrl?setTimeout(function(){ctrl.abort()},6000):null;
-      fetch('https://api.github.com/repos/youcefmiloudidoors-create/DDLC-arabic/releases/tags/1.1.1',ctrl?{signal:ctrl.signal}:undefined)
+      fetch('https://api.github.com/repos/youcefmiloudidoors-create/DDLC-arabic/releases/tags/1.1.1-v2',ctrl?{signal:ctrl.signal}:undefined)
         .then(function(r){if(timer)clearTimeout(timer);return r.ok?r.json():Promise.reject(r.status)})
         .then(handle).catch(jsonp);
     }else jsonp();
@@ -504,6 +537,31 @@ nav{max-width:100%}
   if(y-last>8){h.classList.add("nav-hide");last=y}
   else if(last-y>8){h.classList.remove("nav-hide");last=y}
  },{passive:true});
+})();
+</script>
+<button class="back-to-top" id="back-to-top" type="button" aria-label="الرجوع إلى أعلى الصفحة" title="الرجوع إلى أعلى">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V6M6.5 11.5 12 6l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<script>
+(function(){
+  var btn=document.getElementById('back-to-top');
+  if(!btn)return;
+  var ticking=false;
+  function update(){
+    var y=window.pageYOffset||document.documentElement.scrollTop||0;
+    btn.classList.toggle('show',y>600);
+    ticking=false;
+  }
+  function requestUpdate(){
+    if(!ticking){ticking=true;window.requestAnimationFrame(update);}
+  }
+  window.addEventListener('scroll',requestUpdate,{passive:true});
+  window.addEventListener('resize',requestUpdate,{passive:true});
+  btn.addEventListener('click',function(){
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  });
+  update();
 })();
 </script>
 </body>
